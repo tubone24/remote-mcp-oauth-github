@@ -269,6 +269,9 @@ Claude: Using get_github_repos tool...
 ### Local Development
 
 ```bash
+# Install dependencies
+npm install
+
 # Start development server
 npm run dev
 
@@ -276,7 +279,55 @@ npm run dev
 npm run cf-typegen
 ```
 
-### Testing
+### Testing & Quality Assurance
+
+This project includes comprehensive testing and linting setup:
+
+```bash
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run linter
+npm run lint
+
+# Fix linting issues automatically
+npm run lint:fix
+
+# Format code
+npm run format
+
+# Check code formatting
+npm run format:check
+
+# Type check
+npm run typecheck
+```
+
+### CI/CD
+
+The project uses GitHub Actions for continuous integration and deployment:
+
+- **CI Pipeline** (`.github/workflows/ci.yml`):
+  - Runs on all branches and pull requests
+  - Executes linting, type checking, and tests
+  - Generates code coverage reports
+
+- **Deployment Pipeline** (`.github/workflows/deploy.yml`):
+  - Runs on pushes to the `main` branch
+  - Runs all quality checks
+  - Automatically deploys to Cloudflare Workers
+
+To enable automatic deployment, add the following secrets to your GitHub repository:
+- `CLOUDFLARE_API_TOKEN`: Your Cloudflare API token
+- `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare account ID
+
+### Manual Testing
 
 You can test the MCP server using the Claude Code Inspector:
 
